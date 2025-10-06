@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boopathikannan N | Full Stack & Flutter Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --neon-green: #00FF9D;
+            --neon-cyan: #00E6D3;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(15, 15, 15, 0.8);
+            --text-light: #f0f0f0;
+            --text-gray: #a0a0a0;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Home Section Styles */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #111 50%, #0a0a0a 100%);
+        }
+
+        /* Animated Background */
+        .home-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .gradient-wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, 
+                rgba(0, 255, 157, 0.1) 0%, 
+                rgba(0, 230, 211, 0.05) 25%, 
+                transparent 70%);
+            animation: waveMove 15s ease-in-out infinite;
+            top: -50%;
+            left: -50%;
+        }
+
+        .gradient-wave:nth-child(2) {
+            animation-delay: -5s;
+            background: radial-gradient(circle at center, 
+                rgba(0, 230, 211, 0.1) 0%, 
+                rgba(0, 255, 157, 0.05) 25%, 
+                transparent 70%);
+        }
+
+        .gradient-wave:nth-child(3) {
+            animation-delay: -10s;
+            background: radial-gradient(circle at center, 
+                rgba(0, 255, 157, 0.05) 0%, 
+                rgba(0, 230, 211, 0.1) 25%, 
+                transparent 70%);
+        }
+
+        @keyframes waveMove {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(-5%, -5%) rotate(5deg);
+            }
+            50% {
+                transform: translate(5%, 5%) rotate(-5deg);
+            }
+            75% {
+                transform: translate(-5%, 5%) rotate(5deg);
+            }
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 70%; left: 85%; animation-delay: -2s; }
+        .floating-element:nth-child(3) { top: 40%; left: 90%; animation-delay: -4s; }
+        .floating-element:nth-child(4) { top: 80%; left: 15%; animation-delay: -6s; }
+        .floating-element:nth-child(5) { top: 30%; left: 5%; animation-delay: -1s; }
+        .floating-element:nth-child(6) { top: 60%; left: 95%; animation-delay: -3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+
+        /* Home Content */
+        .home-content {
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .profile-container {
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan), var(--neon-green));
+            background-size: 400% 400%;
+            animation: gradientShift 4s ease infinite;
+            padding: 4px;
+        }
+
+        .profile-img-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+            border-radius: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .typewriter-container {
+            min-height: 60px;
+            margin-bottom: 40px;
+        }
+
+        .typewriter-text {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            border-right: 2px solid var(--neon-cyan);
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+            display: inline-block;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--neon-cyan); }
+            50% { border-color: transparent; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--neon-green), 0 0 30px var(--neon-green);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--neon-green);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-title {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .profile-img {
+                width: 240px;
+                height: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .typewriter-text {
+                font-size: 1.2rem;
+            }
+            
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-title {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .typewriter-text {
+                font-size: 1rem;
+            }
+            
+            .profile-img {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Section -->
+    <section id="home">
+        <!-- Background Elements -->
+        <div class="home-bg">
+            <div class="gradient-wave"></div>
+            <div class="gradient-wave"></div>
+            <div class="gradient-wave"></div>
+            <div class="grid-bg"></div>
+        </div>
+        
+        <!-- Floating Icons -->
+        <div class="floating-elements">
+            <div class="floating-element"><i class="fas fa-code"></i></div>
+            <div class="floating-element"><i class="fas fa-mobile-alt"></i></div>
+            <div class="floating-element"><i class="fas fa-laptop-code"></i></div>
+            <div class="floating-element"><i class="fas fa-database"></i></div>
+            <div class="floating-element"><i class="fas fa-cloud"></i></div>
+            <div class="floating-element"><i class="fas fa-bolt"></i></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="home-content">
+            <div class="profile-container">
+                <div class="profile-img">
+                    <div class="profile-img-inner">
+                        <!-- Replace with your image -->
+                        <img src="logo.png" alt="Boopathikannan N">
+                    </div>
+                </div>
+            </div>
+            
+            <h1 class="main-title">Boopathikannan N</h1>
+            <h2 class="subtitle">Full Stack & Flutter Developer</h2>
+            
+            <div class="typewriter-container">
+                <span class="typewriter-text">Developer | Designer | Innovator | Problem Solver</span>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn">Get In Touch</a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // Typewriter Effect
+        const typewriterText = document.querySelector('.typewriter-text');
+        const texts = [
+            "Full Stack Developer",
+            "Flutter Developer", 
+            "UI/UX Designer",
+            "Creative Technologist",
+            "Problem Solver"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeWriter() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typewriterText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            } else {
+                typewriterText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                typingSpeed = 1500; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typingSpeed = 500; // Pause before starting next word
+            }
+            
+            setTimeout(typeWriter, typingSpeed);
+        }
+
+        // Start typewriter effect
+        setTimeout(typeWriter, 1000);
+
+        // Scroll indicator click event
+        document.querySelector('.scroll-indicator').addEventListener('click', function() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
